@@ -4,6 +4,10 @@ One tennis ball, seven evolutions and a game of fetch that crosses 49 worlds.
 
 **[Play on your phone or computer](https://yuric.github.io/corgi-game/)**
 
+[![Hall of Legends · Current leaders by score, with their highest evolution, wins and treats](https://corgi-game-scores.yuric.workers.dev/leaderboard.svg)](https://yuric.github.io/corgi-game/#scores)
+
+[See all players](https://yuric.github.io/corgi-game/#scores) · [How rankings work](#hall-of-legends)
+
 **[Download the game](https://github.com/yuric/corgi-game/raw/refs/heads/main/index.html)** and open `index.html` in a browser. The entire game runs offline from that one file. It draws every character and landscape on canvas and synthesizes the music with Web Audio.
 
 ![The red-scarfed corgi in Candy Forest on the Corgi Game title screen](docs/preview.jpg)

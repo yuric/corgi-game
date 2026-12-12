@@ -1,3 +1,4 @@
+import {leaderboardSVG} from './leaderboard.mjs';
 import {replay} from './engine.generated.mjs';
 import {board,update} from './github.mjs';
 
@@ -78,7 +79,16 @@ async function body(request){
 export default {
  async fetch(request,env){
   try{
-   if(new URL(request.url).pathname!=='/scores')return send({},404);
+   const path=new URL(request.url).pathname;
+   if(path==='/leaderboard.svg'){
+    if(!['GET','HEAD'].includes(request.method))return send({},405);
+    const {players}=await board(env);
+    return new Response(request.method==='HEAD'?null:leaderboardSVG(players),{headers:{
+     'Content-Type':'image/svg+xml; charset=utf-8','Cache-Control':'no-cache, max-age=0, must-revalidate',
+     'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'"
+    }})
+   }
+   if(path!=='/scores')return send({},404);
    if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
    if(request.method==='GET')return send(await board(env));
    if(request.method!=='POST')return send({},405);

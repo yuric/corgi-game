@@ -37,6 +37,18 @@ const env={
 async function test(){
  await import('../worker/sync.mjs');
  const {default:worker,mergeResult}=await import('../worker/index.mjs');
+ const {leaderboardSVG}=await import('../worker/leaderboard.mjs');
+ const imageURL=new URL('/leaderboard.svg',endpoint);
+ const getImage=async()=>worker.fetch(new Request(imageURL),env);
+ assert.match(leaderboardSVG([]),/claim first place/);
+ const sample=Array.from({length:6},(_,i)=>({name:'Player'+i,level:7,score:100-i,wins:1,treats:2}));
+ sample[0].name='<bad>&';
+ const svg=leaderboardSVG(sample);
+ assert.match(svg,/&lt;bad&gt;&amp;/);
+ assert.doesNotMatch(svg,/<bad>|Player5/);
+ assert.match(svg,/Top 5 of 6/);
+ assert.match(svg,/Galaxy Eater/);
+ assert.equal((await worker.fetch(new Request(imageURL,{method:'POST'}),env)).status,405);
  let rows={version:1,players:[]},version=0,writes=0,offline=false;
  const sent=[],errors=[];
  const check=async(data,from=origin)=>worker.fetch(new Request(endpoint,{
@@ -81,7 +93,9 @@ async function test(){
   });
   const simulate=kind=>p.evaluate(k=>window.simulate(k),kind);
   const tap=async(...ids)=>{for(const id of ids)await p.tap('#'+id)};
-  await p.goto(home);
+  await p.goto(home+'#scores');
+  await p.waitForSelector('#legends[open] #empty');
+  await tap('closeHall');
   await tap('start');await p.fill('#nickname','<script>');await tap('join');
   assert.ok(await p.textContent('#nameHint'));
   await p.fill('#nickname','Biscuit');await tap('join');
@@ -90,6 +104,11 @@ async function test(){
   assert.equal(writes,1);
   assert.equal(rows.players.length,2);
   assert.equal(rows.players[0].name,'Biscuit');
+  const image=await getImage();
+  assert.match(image.headers.get('Content-Type'),/^image\/svg\+xml/);
+  const first=await image.text();
+  assert.match(first,/Biscuit/);
+  assert.doesNotMatch(first,new RegExp(rows.players[0].id));
   assert.ok(!JSON.stringify(rows).includes(sent[0].key));
   assert.equal((await check(sent[0])).status,200);
   assert.equal(writes,1);
@@ -116,6 +135,8 @@ async function test(){
   await p.waitForFunction(()=>localStorage.getItem('corgi.submissions.v1')==='[]');
   assert.equal(rows.players[0].score,score);
   assert.equal(rows.players[0].name,'Mochi');
+  const updated=await (await getImage()).text();
+  assert.ok(updated.includes('Mochi')&&updated.indexOf('Mochi')<updated.indexOf('Biscuit'));
   assert.equal(rows.players.length,3);
   assert.equal(await p.textContent('#activePlayer'),'Mochi');
   const forged=structuredClone(sent.at(-1));

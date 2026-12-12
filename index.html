@@ -8552,7 +8552,12 @@ function reviewLink(){
  leaveMap(true);
  if(part[0]==='home')completeLevel()
 }
-reviewLink();
+if(location.hash==='#scores'){
+ showHall();
+ hall.addEventListener('close',()=>{
+  if(location.hash==='#scores')history.replaceState(history.state,'',location.href.split('#')[0])
+ },{once:true})
+}else reviewLink();
 
 })();
 </script>
