@@ -2,6 +2,10 @@
 
 The game is self-contained. The live leaderboard uses a Cloudflare Worker and a public JSON file in the same GitHub repository. No database or browser-side GitHub token is required.
 
+## README standings
+
+The README embeds `GET /leaderboard.svg`. The Worker draws up to five rows from the same ordered results as the game. It leaves out player IDs and submission metadata. GitHub may briefly cache the image. The link opens `#scores` for the full board. Score updates require no changes to `main`.
+
 ## Verification
 
 A ranked submission includes a random course seed, the reduced-motion setting and one list of inputs per level. Each integer packs a simulation tick and an action code. The game generates the same course on every display size. The Worker checks movement, collisions, pickups, powers and score with the game’s own 120 Hz functions. The build script extracts them from the single HTML file into an ignored module. Update the extraction list when changing gameplay dependencies.
