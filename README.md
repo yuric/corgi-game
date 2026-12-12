@@ -1,13 +1,44 @@
 # Corgi Game
 
-A red scarf, a yellow tennis ball and seven increasingly improbable dogs.
+One tennis ball, seven evolutions and a game of fetch that crosses 49 worlds.
 
-Download [index.html](index.html) and open it in a browser. Everything needed to play lives in that file, including the canvas art and original synthesized music.
+**[Download the game](https://github.com/yuric/corgi-game/raw/refs/heads/main/index.html)** and open `index.html` in a browser. The entire game runs offline from that one file. It draws every character and landscape on canvas and synthesizes the music with Web Audio.
 
-[Design and acceptance criteria](PRD.md) · [Interactive progress page](progress.html) · [Original version](https://github.com/yuric/corgi-game/tree/f0729a3cfde716cb2359195b2bb91aed6add5e0c)
+![The red-scarfed corgi in Candy Forest on the Corgi Game title screen](docs/preview.jpg)
 
-Use Space or tap to jump, then jump again in the air for extra height. Hold Down or S to slide, or tap Duck. Press P to pause, M to toggle audio and I to switch the practice shield. Explore lets you start in any world. Practice runs keep your personal best safe.
+## How to play
+
+| Move | Keyboard | Touch |
+| --- | --- | --- |
+| Start or jump | Space or ↑ | Tap the game |
+| Double jump | Jump again in the air | Tap twice |
+| Slide | ↓ or S | Duck |
+| Use a charged scarf | F | Tap the full scarf |
+| Pause or resume | P or Escape | Pause |
+| Sound | M | Speaker |
+| Practice shield | I | Shield |
+
+Follow the yellow tennis ball. Jump over bouncing rivals, slide under flyers and double jump over towers. String together treats and clean moves to bring in extra instruments and charge the red scarf. Each evolution gives it a different power. A star protects you for seven seconds.
+
+**Explore** lets you try any form in any world. **Test Here** starts a shielded run with a full scarf. The shield counts hits that would have ended your run. Practice scores stay separate from your best, even after you turn the shield off. A real attempt can retry from the start of its current level.
+
+## Review the milestones
+
+Download the repository and open [progress.html](progress.html) alongside [index.html](index.html). Choose a milestone to play it. The last story preview contains spoilers. The first milestone opens the cast viewer and links to the [preserved original](https://github.com/yuric/corgi-game/tree/f0729a3cfde716cb2359195b2bb91aed6add5e0c).
+
+The [product requirements](PRD.md) describe the world events, powers, music and story. The game stores your sound preference and best score in local browser storage when available. Scenery snapshots for the ending exist only in memory during the run.
+
+## Check a change
+
+Playing requires no build or installation. For the optional campaign test, install Node.js and Google Chrome, then run these commands from the repository root.
+
+```sh
+npm install --no-save --no-package-lock playwright-core
+node tests/campaign.cjs
+```
+
+Set `CHROME_PATH` to use another Chromium executable. The test drives the simulation in a browser with a repeatable obstacle order. It checks the three movement types over 147 encounters, all seven powers, 49 stage memories, the ending and practice score isolation.
 
 ## License
 
-[MIT](LICENSE). The artwork and music are drawn and synthesized in code. The concert stage is a fan tribute with an original score. No affiliation or endorsement is implied.
+[MIT](LICENSE). The concert stage is a fan tribute with an original score. No affiliation or endorsement is implied.

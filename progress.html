@@ -9,7 +9,10 @@ section{display:grid;grid-template-columns:minmax(248px,29%) 1fr;gap:30px}articl
 button{display:flex;text-align:left;align-items:center;margin-bottom:9px;width:100%;gap:13px}button[aria-pressed=true],.cta{background:#ffcd46;box-shadow:0 4px #391f43;transform:translateY(-3px)}button:disabled{opacity:.58;cursor:default}button span{font-size:12px;letter-spacing:1px}button i{margin-left:auto;font-style:normal}button:hover:enabled,.cta:hover{background:#ffdda0}
 iframe{display:block;width:100%;aspect-ratio:16/10;border:3px solid;border-radius:24px;box-shadow:0 6px #391f43;background:#98dbea}
 h2{font-size:1.65rem;line-height:1.1;letter-spacing:-.04em;margin:24px 0 8px}p{max-width:65ch;margin:8px 0 18px}aside{justify-content:flex-start}.cta{text-decoration:none}footer{border-top:2px solid;margin-top:38px;padding-top:18px;font-size:14px}
-[hidden]{display:none} @media(max-width:800px){section{display:flex;flex-direction:column;gap:8px}section>div{display:flex;overflow:auto;padding:6px 3px;gap:10px}button{width:auto;white-space:nowrap}iframe{aspect-ratio:1.28}header{margin-bottom:20px}main{padding-top:20px}}
+[hidden]{display:none} @media(max-width:800px){section{display:flex;flex-direction:column;gap:8px}section>div{display:flex;overflow:auto;padding:6px 3px;gap:10px}button{width:auto;white-space:nowrap}iframe{aspect-ratio:1.28}}@media(max-width:560px){iframe{aspect-ratio:.72}header{margin-bottom:20px}main{padding-top:20px}}
+@media(max-width:800px){#steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;overflow:visible}button{gap:7px;margin:0;padding:9px 10px;font-size:14px}button span{font-size:10px}h1{font-size:32px;margin-bottom:16px}}
+@media(max-width:580px){#steps{grid-template-columns:repeat(2,1fr)}button{font-size:clamp(12px,3.38vw,15px);padding:8px}header{gap:6px}header a{font-size:12px}header strong{font-size:1.12rem}h1{font-size:7vw}button i{font-size:10px}nav{gap:10px}}
+
 </style>
 <main>
 <header><strong>Corgi Game</strong><nav><a href="https://github.com/yuric/corgi-game/blob/main/PRD.md">Read the PRD</a><a href="https://github.com/yuric/corgi-game">GitHub ↗</a></nav></header>
@@ -21,7 +24,7 @@ h2{font-size:1.65rem;line-height:1.1;letter-spacing:-.04em;margin:24px 0 8px}p{m
 <footer><span>Click inside the game for keyboard controls. Space jumps, ↓ ducks and P pauses.</span><a href="index.html">Play the campaign →</a></footer>
 </main>
 <script>
-const done=4;
+const done=5;
 const worlds=['Candy Forest','Underworld','Heaven','Galaxy','Bubble Reef','Linkin Park','Arizona'];
 const forms=['Rainbow Rush','Thunder Pack','Earthbreaker','Primal Roar','Dragon Ascension','Gravity Feast','Big Bang'];
 const steps=[
@@ -41,11 +44,11 @@ function show(i){
  const sel=$('select');sel.hidden=!list;sel.replaceChildren(...(list||[]).map((o,n)=>new Option(o,n)));
  function play(){
  const hash=link&&(done>0)?'#'+link+(list?'-'+sel.value:''):'';
- const url='index.html?review='+i+'-'+sel.value+hash;
+ const url=i===5?'index.html':'index.html?review='+i+'-'+sel.value+hash;
  $('.cta').href=url;$('iframe').src=url
  }
  sel.onchange=play;play()
 }
-steps.forEach(([name],i)=>{const el=document.createElement('button');el.innerHTML='<span>0'+i+'</span>'+name+'<i>'+(i<=done?'✓':'○')+'</i>';el.disabled=i>done;el.onclick=()=>show(i);$('#steps').appendChild(el)});
+steps.forEach(([name],i)=>{const el=document.createElement('button');el.innerHTML='<span>0'+i+'</span>'+name+'<i>'+(i<=done?'✓':'○')+'</i>';el.disabled=i>done;el.onclick=()=>{show(i);el.scrollIntoView({block:"nearest",inline:"center"})};$('#steps').appendChild(el)});
 show(done)
 </script></html>
