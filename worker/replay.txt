@@ -1,0 +1,43 @@
+// These substitutions isolate game logic from the canvas, DOM and audio.
+// replay() never yields, so simultaneous requests cannot share run state.
+const worlds=Array(7).fill({notes:[1,1,1,1,1]}),acts=[],panel={blur(){}};
+const noop=()=>{},$=()=>panel,routeHUD=noop,note=noop,stageBeat=noop,wakeAudio=noop,
+ puff=noop,recordMove=noop,approachTone=noop,jumpTone=noop,hintSound=noop,
+ portalSound=noop,treatTone=noop,soft=noop,updateScore=noop;
+const playerX=160,invincible=false,mode='running';
+let run,reduced,done;
+function completeLevel(){done='clear'}
+function lose(){done='over'}
+function duckHeld(){return run.held}
+export function replay(state,inputs){
+ if(!Array.isArray(inputs)||inputs.length>4096)return null;
+ let last=0;
+ for(const action of inputs){
+  const step=action>>3,code=action&7;
+  if(!Number.isInteger(action)||action<0||action>=8000*8||step<last||!code||code===7)return null;
+  last=step;
+ }
+ reduced=state.reduced;
+ done=null;
+ run={course:state.course,level:state.level,time:state.time,distance:state.distance,
+  speed:speedAt(state.time),treats:state.treats,legs:[],pace:0,step:0};
+ seedLevel();
+ let i=0;
+ for(let step=0;step<8000&&!done;step++){
+  while(i<inputs.length&&inputs[i]>>3===step){
+   switch(inputs[i++]&7){
+    case 1: jump();break;
+    case 2: duckStart();break;
+    case 3: launchPower();break;
+    case 4: run.held=true;break;
+    case 5: run.dip=0;break;
+    case 6: run.held=false;break;
+   }
+  }
+  tick(interval);
+ }
+ if(!done||i!==inputs.length)return null;
+ const {level,world,time,distance,treats}=run;
+ run=null;
+ return {level,world,time,distance,treats,score:floor(distance/25)+treats*25,clear:done==='clear'}
+}

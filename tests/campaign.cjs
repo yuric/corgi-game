@@ -23,6 +23,7 @@ const scenario = `
   invincible = practice;
   const before = best;
   start();
+  run.course=101;seedLevel();
   const r = run, scenes = new Set(), acts = new Set(), frames = new Set();
   let movesMade = 0;
   for (let i = 0; i < 62000 && mode === 'running'; i++) {
@@ -53,6 +54,7 @@ const scenario = `
   const result = {
    mode, frames: [...frames], movesMade, scenes: scenes.size,
    memories: r.memories.filter(Boolean).length, deaths: r.deaths,
+   course:r.course, legs:r.legs, reduced, treats:r.treats,
    score: r.score, bestUnchanged: before === best
   };
   for (let level = 1; level <= 7; level++) {
@@ -74,6 +76,8 @@ const scenario = `
  // Self-contained`;
 
 async function run() {
+  await import('../worker/sync.mjs');
+  const {replay} = await import('../worker/engine.generated.mjs');
   const options = process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {channel: 'chrome'};
   const browser = await chromium.launch(options);
   try {
@@ -96,6 +100,33 @@ async function run() {
         assert.ok(result.bestUnchanged);
       } else {
         assert.equal(result.deaths, 0);
+        assert.equal(result.legs.length,7);
+        let state={level:1,time:0,distance:0,treats:0};
+        for (const inputs of result.legs) {
+          const summary = replay({...state,course:result.course,reduced:result.reduced},inputs);
+          assert.ok(summary?.clear, 'Server replay of level ' + state.level);
+          state={...summary,level:state.level+1};
+        }
+        assert.equal(state.score,result.score);
+        assert.equal(state.treats,result.treats);
+        if(process.env.VERIFY_LIVE && width===1160) {
+          let previous;
+          const key=require('node:crypto').randomBytes(32).toString('hex');
+          for(const inputs of result.legs) {
+            const response=await fetch('https://corgi-game-scores.yuric.workers.dev/scores',{
+              method:'POST',headers:{'Content-Type':'application/json',Origin:'https://yuric.github.io'},
+              body:JSON.stringify({version:1,check:true,seq:1,name:'Replay',key,inputs,previous,
+                course:result.course,reduced:result.reduced,score:result.score,level:7,
+                treats:result.treats,won:true,assisted:false})
+            });
+            assert.equal(response.status,200);
+            const data=await response.json();
+            previous=data.previous;
+            if(!previous)assert.equal(data.verified,true);
+          }
+          assert.equal(previous,undefined);
+          console.log('Live replay verified without posting a score');
+        }
         assert.equal(result.bestUnchanged, false);
       }
       console.log(width, height, practice ? 'Practice' : 'Campaign', 'passed');

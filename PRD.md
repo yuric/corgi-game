@@ -64,3 +64,11 @@ Let the existing final feast swallow the sky, then drop the music to silence. Re
 - Exercise all seven powers, the seven set pieces, stage selection, star, pause, sound, skip, catch, retry and replay. Verify a missed bone, a resized screen and an interrupted ending.
 - Inspect actual rendered frames in desktop, phone and short landscape layouts. Check input targets and the visibility of the next obstacle at each scale.
 - Keep review shortcuts separate from scored runs. Link the finished game and PRD from the HTML review page. Push verified work directly to main.
+
+## 6 · Hall of Legends
+
+Let friends play from a link with no account. Offer a public nickname or private play, remember the choice, and allow switching between local players. Tell the player before posting that GitHub preserves public results. Show the active name on the title screen, highlight the player’s rank and provide a shareable result with a link back to the game.
+
+- Sort by best score and report treats on that run, furthest evolution and completed games. Give each browser profile an independent identity and preserve guest bests.
+- Verify runs against the game’s physics. Carry the successful part of a campaign across retries. Exclude practice even if the shield is switched off. Ordinary stars and scarf powers stay eligible.
+- Keep score updates on the scores branch. Keep write credentials on the server. Recover gracefully from simultaneous finishes and network interruptions. Downloaded copies must remain independently playable.

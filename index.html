@@ -255,6 +255,82 @@ body.story[data-state=won] #hud{display:none}
 @media(max-height:550px){body.story[data-state=won] .card{top:3.3%;padding:.36rem 1.3rem}body.story[data-state=won] #again{height:3rem}body.story[data-state=won] .card .group{bottom:4%}}
 @media(max-width:520px){body.story[data-state=won] .card{flex-direction:column;gap:.18rem;top:10%}}
 
+/* Player cards and the Hall of Legends */
+#scores{position:absolute;z-index:2;left:max(1.65rem,env(safe-area-inset-left));bottom:max(4vh,env(safe-area-inset-bottom));width:auto;gap:.5rem;padding:0 1.12rem;height:3.12rem;font-size:.9rem;letter-spacing:.04rem;-webkit-text-stroke:.03em}
+#scores svg,#resultsBoard svg{width:1.9rem;height:1.9rem}
+body:not([data-state=ready]) #scores,body[data-state=paused] :is(.social,#postStatus){display:none}
+#postStatus{color:#734669;font-size:.88rem;text-align:center;margin:-.6rem 0 1rem;max-width:23rem;overflow-wrap:anywhere}
+body[data-state=won] #postStatus{position:absolute;top:calc(100% + .65rem);margin:0;padding:.35rem .85rem;background:#fff8de;border:.14rem solid var(--ink);border-radius:2rem;white-space:nowrap}
+.card .group{gap:.68rem}
+.card .social{flex:none}
+#legends{font:inherit;width:min(30rem,94vw);padding:0;margin:auto;max-height:90vh;max-height:90dvh;overflow:auto;border:.23rem solid var(--ink);border-radius:2rem;color:var(--ink);background:linear-gradient(#fffef5,#fff4de);box-shadow:inset 0 -.32rem #fdd3ad,0 .28rem var(--ink),0 .73rem #4324444d;overscroll-behavior:contain;touch-action:pan-y}
+#legends::backdrop{background:#30143989;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#legends header,#personal,#legends footer,.choice{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#legends header{padding:.8rem 1rem;background:linear-gradient(#fff085,#ffcf4c);border-bottom:.18rem solid;box-shadow:inset 0 -.28rem #ffad38}
+#legends h2{margin:0;letter-spacing:-.035em;font-size:min(1.8rem,6.5vw);-webkit-text-stroke:.03em}
+#legends header>svg{width:2.55rem;height:2.55rem;transform:rotate(-12deg)}
+#legends .control{height:2.7rem;width:2.7rem;flex:none}
+#legends section,#playerForm{padding:1.2rem}
+#playerForm label{font-size:1.15rem}
+#nickname,#shareFallback textarea{display:block;user-select:text;-webkit-user-select:text;touch-action:manipulation;background:white;width:100%;font:inherit;font-size:max(16px,1.16rem);padding:.7rem .85rem;border:.16rem solid var(--ink);border-radius:1rem;color:inherit;margin-top:.55rem;box-shadow:inset 0 .2rem #f4e7df}
+#nickname:focus{outline:.19rem solid #1db4b6;outline-offset:.1rem}
+#profiles{display:flex;gap:.45rem;flex-wrap:wrap;max-height:6rem;overflow:auto}
+#profiles button{font-size:.9rem;background:#bdf7eb;border:.125rem solid;padding:.46rem .75rem;border-radius:1.6rem}
+#privacy,#nameHint,#shareFallback p{font-size:.9rem;line-height:1.45;color:#754f6a}
+#nameHint{color:#a42050;margin:.6rem 0}
+#playerForm .action{font-size:1.1rem;min-width:0;height:3.3rem;padding:0 1.25rem}
+#guest,#refresh{min-height:2.8rem;font-size:.93rem;text-decoration:underline;text-underline-offset:.2rem}
+#personal{background:#abf4e5;border:.14rem solid;border-radius:1.2rem;padding:.65rem .7rem .78rem;box-shadow:inset 0 -.22rem #71d5ca}
+#personal>div{min-width:0;overflow-wrap:anywhere}
+#personal small,#standings small{font-size:.76rem;font-weight:800;color:#654263;display:block;margin-top:.13rem}
+#legends #switchPlayer{width:auto;padding:0 .78rem;height:2.52rem;font-size:.85rem}
+#boardHead,#standings li{display:grid;grid-template-columns:2.35rem 1fr auto;align-items:center;gap:.55rem}
+#boardHead{margin:1.12rem .54rem .52rem;font-size:.68rem;color:#83546c;letter-spacing:.03em}
+#standings{margin:0;padding:0;max-height:48vh;overflow-y:auto;overscroll-behavior:contain;list-style:none;touch-action:pan-y}
+#standings li{border:.12rem solid #efd5be;padding:.55rem .5rem;background:#fffdf7;border-radius:1rem;margin-bottom:.34rem;font-variant-numeric:tabular-nums}
+#standings li.mine{border-color:#167e81;background:#d9fff6}
+#standings b{display:grid;place-items:center;background:#f9e2da;border-radius:3rem;height:2.11rem;font-size:.88rem}
+#standings li:nth-child(-n+3) b{border:.13rem solid var(--ink);box-shadow:inset 0 -.2rem #ad4b2a40}
+#standings li:first-child b{background:#ffda50}
+#standings li:nth-child(2) b{background:#dce6f7}
+#standings li:nth-child(3) b{background:#ffb384}
+#standings strong{overflow-wrap:anywhere;min-width:0}
+#standings span{text-align:right}
+#legends footer{color:#79516e;font-size:.78rem;line-height:1.4;margin-top:.45rem}
+#empty{text-align:center;font-size:.9rem;padding:1rem 0;color:#79516e}
+#empty svg,#empty strong{display:block;color:var(--ink);margin:0 auto .5rem}
+#empty strong{font-size:1rem}
+#empty svg{height:3rem;width:3rem;transform:rotate(-15deg)}
+@media(max-aspect-ratio:1/1),(max-width:620px){
+ #explore,#scores{bottom:max(5vh,env(safe-area-inset-bottom));height:2.95rem;padding:0 .75rem;font-size:.83rem}
+ #explore{right:max(1rem,env(safe-area-inset-right));transform:none}
+ #scores{left:max(1rem,env(safe-area-inset-left))}
+ .card .group{gap:.48rem}
+ body[data-state=over] .card{padding-left:.74rem;padding-right:.74rem}
+ .card :is(#retry,#again){min-width:0;padding:0 .89rem;height:3.2rem;gap:.42rem}
+ .card #retryLabel,.card #again .label{font-size:1.05rem}
+}
+@media(max-width:385px){
+ #legends section,#playerForm{padding:.9rem}
+ #playerForm .action{font-size:1rem;padding:0 .8rem}
+ #retry svg{display:none}
+ .card .group .control{width:2.75rem;height:2.75rem}
+}
+@media(max-height:480px){
+ #legends header{padding:.4rem .8rem}
+ #legends section,#playerForm{padding:.75rem 1rem}
+ #legends h2{font-size:1.36rem}
+ #privacy{margin:.4rem 0}
+ #postStatus{margin:-.5rem 0 .65rem;font-size:.79rem}
+ body[data-state=over] .card{padding-top:1.2rem;padding-bottom:1.1rem}
+ body[data-state=over] .card .results{margin-bottom:.85rem}
+}
+@media(min-width:1500px) and (min-height:820px){#scores{height:3.68rem;font-size:1.12rem}}
+#activePlayer{display:block;max-width:min(7rem,24vw);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:.74rem;color:#79516e;letter-spacing:0;-webkit-text-stroke:0}
+#activePlayer:empty{display:none}
+@media(max-height:405px){#standings{max-height:42vh}}
+@media(max-width:365px){.card #retry{padding:0 .62rem}.card #retryLabel{font-size:.98rem}}
+
 </style>
 </head>
 <body data-state="ready">
@@ -327,6 +403,34 @@ body.story[data-state=won] #hud{display:none}
  </svg>
  <span><strong id="chargeLabel">SCARF</strong><span class="bar"><i id="chargeFill"></i></span></span>
 </button>
+<button id="scores" class="control" aria-label="Hall of Legends" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#crown"/></svg><span>SCORES<small id="activePlayer"></small></span></button>
+<dialog id="legends" aria-labelledby="legendTitle">
+ <header>
+  <svg aria-hidden="true"><use href="#crown"/></svg>
+  <h2 id="legendTitle">Hall of Legends</h2>
+  <button class="control" id="closeHall" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg></button>
+ </header>
+ <form id="playerForm" hidden>
+  <label for="nickname">Pick a nickname</label>
+  <input id="nickname" maxlength="32" aria-describedby="privacy nameHint" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Biscuit" enterkeyhint="done">
+  <div id="nameHint" role="status"></div>
+  <div id="profiles" aria-label="Saved players"></div>
+  <p id="privacy">Your nickname, best score and game stats will be public in GitHub history. Use a made-up name. Anyone using this browser can play as you.</p>
+  <div class="choice">
+   <button id="join" class="action" type="submit">Play &amp; rank</button>
+   <button id="guest" type="button">Play privately</button>
+  </div>
+ </form>
+ <section id="board">
+  <div id="personal"><div><strong id="identity"></strong><small id="myRank"></small></div><button id="switchPlayer" class="control">Switch player</button></div>
+  <div id="boardHead"><span>RANK</span><span>PLAYER · BEST FORM</span><span>SCORE</span></div>
+  <ol id="standings" aria-label="Player rankings" tabindex="0"></ol>
+  <div id="empty" hidden><svg aria-hidden="true"><use href="#bone"/></svg><strong>First place is yours to chase!</strong>Finish a run with a nickname to claim it.</div>
+  <footer><span id="boardStatus" role="status"></span><button id="refresh">Refresh</button></footer>
+ </section>
+ <section id="shareFallback" hidden><p>Copy this message to challenge a friend.</p><textarea aria-label="Challenge" rows="5" readonly></textarea></section>
+</dialog>
+
 <button id="explore" class="control" title="Explore the seven levels and their worlds" aria-label="Explore stages">
  <svg aria-hidden="true" viewBox="0 0 34 34" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
   <path d="M2 10L12 6L22 10L32 6V27L22 31L12 27L2 31Z" fill="#79eadc"/>
@@ -373,12 +477,15 @@ body.story[data-state=won] #hud{display:none}
    <span class="result"><svg aria-hidden="true"><use href="#star"/></svg><span class="sr">Score </span><b id="runScore">0</b></span><i></i>
    <span class="result"><svg aria-hidden="true"><use href="#bone"/></svg><span class="sr">Biscuits </span><b id="treats">0</b></span>
   </div>
+  <div id="postStatus" role="status"></div>
   <p class="moveHint when-paused">Jump again in the air for a double jump.<br>Duck under flyers with ↓, S or Duck.<br>Chain treats and dodges to fill the scarf.<br>Tap a full scarf or press F for its power.</p>
   <div class="group">
    <button class="control" id="home" aria-label="Back to title" title="Back to title"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 13L12 3Q14 1 16 3L26 13Q28 16 24 16H23V24Q23 26 21 26H17V18H11V26H7Q5 26 5 24V16H4Q0 16 2 13Z"/></svg></button>
    <button class="action when-paused" id="resume"><svg aria-hidden="true"><use href="#play"/></svg><span class="label">RESUME</span></button>
    <button class="action when-won" id="again"><svg aria-hidden="true"><use href="#play"/></svg><span class="label">AGAIN?</span></button>
    <button class="action when-over" id="retry"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 12A11.5 11.5 0 1 1 5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.6"/><path d="M.5 5L.4 15L11.4 14Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></svg><span class="label" id="retryLabel">RETRY</span></button>
+   <button class="control social" id="resultsBoard" aria-label="Hall of Legends" title="Hall of Legends"><svg aria-hidden="true"><use href="#crown"/></svg></button>
+   <button class="control social" id="share" aria-label="Share result" title="Share result"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 13L20 5M5 13L20 21" stroke="currentColor" stroke-width="3.3"/><circle cx="5" cy="13" r="4.3"/><circle cx="20" cy="5" r="4.3"/><circle cx="20" cy="21" r="4.3"/></svg></button>
   </div>
  </div>
 </section>
@@ -5554,18 +5661,23 @@ function rival(lv,id,t,p){
 // a separate stretch of clear ground after the third landing.
 const moves=['jump','duck','double'];
 const patterns=[[0,1,2],[1,0,2],[2,1,0],[2,0,1],[0,2,1],[1,2,0]];
+// Seed only the course. Scenery, sound, and particles cannot affect a replay.
+function courseRandom(r){
+ r.random=(Math.imul(r.random,1664525)+1013904223)>>>0;
+ return r.random/4294967296
+}
 function populate(){
  const r=run;
- while(r.next<r.distance+W+420){
+ while(r.group<21&&r.next<r.distance+2250){
   const x=r.next,v=speedAt(r.time+max(0,x-r.distance)/r.speed);
   const j=r.group%3;
   if(j===0){
    const cand=patterns.filter(a=>a[0]!==r.lastMove&&(r.group||a[2]===2));
-   r.order=r.level===1&&!r.group?patterns[0]:cand[floor(Math.random()*cand.length)]
+   r.order=r.level===1&&!r.group?patterns[0]:cand[floor(courseRandom(r)*cand.length)]
   }
   const k=r.lastMove=r.order[j],move=moves[k];
   const size=1+min(.125,(r.level-1)*.021);
-  r.items.push({type:'berry',x,id:r.group,size,move,seed:Math.random()*TAU});
+  r.items.push({type:'berry',x,id:r.group,size,move,seed:courseRandom(r)*TAU});
   if(j===2)r.landmarks.push({x,world:floor(r.group/3),move})
   const n=k===1?3:5;
   for(let i=0;i<n;i++){
@@ -5573,9 +5685,9 @@ function populate(){
    const h=k===1?45:k===0?251-135*f*f:368-145*f**4-38*f*f;
    addTreat(x+f*(k===1?86:v*(k===2?.435:.342)),h,k===1?0:f*.54)
   }
-  const gap=j===2?2.93:k===2?2.43:2.03+Math.random()*.38;
+  const gap=j===2?2.93:k===2?2.43:2.03+courseRandom(r)*.38;
   const space=v*(gap+(r.group<2?.27:0));
-  if(j===2)addTreat(x+space*.5,68,0,r.world+1);
+  if(j===2)addTreat(x+space*.5,68,0,floor(r.group/3)+1);
   else if([3,10,15].includes(r.group%21)){
    r.items.push({type:'star',x:x+space*.5,h:68})
   }else if(k!==2&&r.order[j+1]!==2){
@@ -6507,9 +6619,10 @@ function resize(){
  priorScene=null;buildScenery(tour?tour.world:run.world);buildLogo()
 }
 // A small synthesizer keeps the sound effects self-contained.
-const bestKey='corgi-dash.best.v1',soundKey='corgi-dash.sound.v1';
+const guestKey='corgi-dash.best.v1',soundKey='corgi-dash.sound.v1';
 function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function save(key,v){try{localStorage.setItem(key,String(v))}catch{/* Storage is optional in private windows. */}}
+let bestKey=guestKey;
 let best=max(0,parseInt(read(bestKey),10)||0),savedBest=best;
 let sound=read(soundKey)!=='off',audio;
 function wakeAudio(){
@@ -6692,6 +6805,8 @@ function flourish(lv){
 }
 function seedLevel(world=0){
  const r=run;
+ r.random=(r.course^Math.imul(r.level,0x9e3779b1))>>>0;
+ r.steps=0;r.held=false;r.inputs=[];
  r.charge=invincible?100:0;r.combo=r.power=0;r.phrase=-1;r.lastFood=-4;
  r.landmarks=[];r.enc=null;
  r.items=[];r.puffs=[];r.bursts=[];r.sparks=[];r.ribbon=[];r.snacks=[];
@@ -6699,11 +6814,12 @@ function seedLevel(world=0){
  r.duck=r.slide=r.dip=r.buffered=r.star=r.land=0;r.lastHit=-12;
  r.group=world*3;r.lastMove=-1;r.next=r.distance+r.speed*3.22;
  for(const offset of [342,424,506,588])addTreat(r.distance+offset,55);
- r.checkpoint={level:r.level,world:r.world,time:r.time,score:r.score,distance:r.distance,treats:r.treats,deaths:r.deaths,assisted:r.assisted};
+ r.checkpoint={course:r.course,legs:r.legs.slice(),level:r.level,world:r.world,time:r.time,score:r.score,distance:r.distance,treats:r.treats,deaths:r.deaths,assisted:r.assisted};
  populate();routeHUD()
 }
 function completeLevel(){
  const r=run;
+ r.legs.push(r.inputs);
  updateScore();commitBest();hush();releaseMoves();gateSound(r.level);
  r.star=r.power=0;r.lastHit=-12;r.enc=null;r.items=[];r.sparks=[];r.finalFeast=r.level===forms.length;
  r.evolving=EVOLUTION;
@@ -6725,12 +6841,12 @@ function evolveTick(r,dt){
  }
 }
 function retryLevel(){
- const checkpoint=run.checkpoint;
+ const checkpoint=run.checkpoint,practice=run.assisted;
  if(mode==='won'){playAgain();return}
  if(!checkpoint||(checkpoint.level===1&&!checkpoint.world)){start(false,true);return}
  resetRun();wakeAudio();
  Object.assign(run,checkpoint);run.speed=speedAt(run.time);
- run.assisted=run.assisted||invincible;
+ run.assisted=practice||run.assisted||invincible;
  $('score').textContent=run.score;$('treats').textContent=run.treats;
  seedLevel(checkpoint.world);setMode('running');note(394,820,.22)
 }
@@ -6830,7 +6946,7 @@ function evolutionCard(r){
  end();c.restore()
 }
 
-const fresh=()=>({memories:[],charge:0,power:0,combo:0,phrase:-1,lastFood:-4,level:1,assisted:invincible||new URLSearchParams(location.search).has('review'),deaths:0,lastHit:-12,evolving:0,checkpoint:null,snacks:[],finalFeast:false,queuedBoost:false,
+const fresh=()=>({course:crypto.getRandomValues(new Uint32Array(1))[0],legs:[],memories:[],charge:0,power:0,combo:0,phrase:-1,lastFood:-4,level:1,assisted:invincible||new URLSearchParams(location.search).has('review'),deaths:0,lastHit:-12,evolving:0,checkpoint:null,snacks:[],finalFeast:false,queuedBoost:false,
  world:0,changed:-10,entryHeight:0,offerAt:1,time:0,distance:0,score:0,treats:0,speed:initialSpeed,height:0,vy:0,
  duck:0,slide:0,dip:0,boosted:false,star:0,nextStar:0,beat:-1,ribbon:[],bursts:[],
  buffered:0,step:0,pace:0,land:0,next:1250,group:0,items:[],puffs:[],sparks:[],oldBest:best});
@@ -6839,7 +6955,9 @@ function setMode(state){
  $('score').style.transform='';
  mode=state;document.body.dataset.state=state;
  document.body.classList.toggle('story',!!run.story);
+ if(state==='paused'&&!pausedMenu&&!run.story&&!run.evolving)recordMove(5);
  if(state!=='running'){releaseMoves();run.dip=0}
+ if(state==='over'||state==='won')finishRanked(state==='won');
  $('pause').setAttribute('aria-label',state==='paused'?'Resume':'Pause');
  $('pause').title=state==='paused'?'Resume (P)':'Pause (P)';
  $('message').textContent=({tour:'Explore stages.',ready:'Corgi Game. Space or tap to start.',running:'Running',paused:'Paused',won:'All seven levels complete!',over:'Run over. Score '+run.score+'. Best '+best+'.'})[state];
@@ -6901,9 +7019,15 @@ function releaseMoves(){
  duckKeys.clear();duckPointer=null;
  $('duck').classList.remove('pressed')
 }
-function duckStart(){
+// Input codes are packed with their 120 Hz tick. Only external actions are
+// recorded. The verifier handles buffered jumps and auto-slides on landing.
+function recordMove(code){
+ if(run.inputs&&!run.assisted&&run.inputs.length<=4096)run.inputs.push(run.steps*8+code)
+}
+function duckStart(automatic=false){
  if(run.story)return;
  if(mode!=='running'||run.evolving>0)return;
+ if(!automatic)recordMove(2);
  run.dip=.235;
  if(run.height<=0&&run.vy===0){
   run.slide=.74;puff(3);
@@ -6933,10 +7057,11 @@ function moveTick(r,dt){
   if(r.ribbon.length>68)r.ribbon.pop()
  }else if(r.ribbon.length)r.ribbon.length=0;
 }
-function jump(){
+function jump(automatic=false){
  if(mode==='running'&&run.story){storyAction(run);return}
  if(mode!=='running'||run.evolving>0)return;
  const r=run;
+ if(!automatic)recordMove(1);
  if(r.height>0||r.vy>0){
   if(r.boosted){
    if(r.vy<0&&r.height<42)r.buffered=.1;
@@ -7053,9 +7178,6 @@ function collect(it){
  if(it.portal===null&&r.level>1)r.snacks.push({dx:it.x-r.distance,h:it.h,age:0,index:floor(it.x/70),angle:it.angle})
  if(it.portal!==null){
   r.world=it.portal;r.changed=r.time;r.entryHeight=r.height+68;
-  for(const gate of r.items){
-   if(gate.type==='treat'&&gate.portal!==null&&gate.x>it.x)gate.portal=r.world+1
-  }
   routeHUD();
   $('message').textContent=worlds[r.world].name;
   portalSound(r.world)
@@ -7073,6 +7195,8 @@ function tick(dt){
  if(mode!=='running')return;
  if(r.story){storyTick(r,dt);return}
  if(r.evolving>0){evolveTick(r,dt);return}
+ if(r.held!==duckHeld()){r.held=duckHeld();recordMove(r.held?4:6)}
+ r.steps++;
  for(const a of r.snacks)a.age+=dt;
  r.snacks=r.snacks.filter(a=>a.age<.285);
  r.time+=dt;r.speed=speedAt(r.time);r.distance+=r.speed*dt;
@@ -7085,8 +7209,8 @@ function tick(dt){
   r.height+=r.vy*dt-.5*gravity*dt*dt;r.vy-=gravity*dt;
   if(r.height<=0){
    r.height=0;r.vy=0;r.boosted=false;r.queuedBoost=false;r.land=.115;puff(5);
-   if(r.buffered>0)jump();
-   else if(duckHeld()||r.dip>0)duckStart()
+   if(r.buffered>0)jump(true);
+   else if(duckHeld()||r.dip>0)duckStart(true)
   }
  }else{
   r.pace+=r.speed*dt;
@@ -7258,6 +7382,217 @@ function tourKey(e){
  if(e.code==='ArrowDown')mapMove(-1,0);
  if(e.code.startsWith('Arrow')||e.code==='Escape')e.preventDefault()
 }
+
+// Nicknames are per browser. The game never has a GitHub credential.
+// Only the published game can post. Downloaded copies keep a local board.
+const playURL='https://yuric.github.io/corgi-game/';
+const ranked=location.href.startsWith(playURL);
+const service='https://corgi-game-scores.yuric.workers.dev/scores';
+const hall=$('legends'),profileKey='corgi.players.v1',cacheKey='corgi.ranks.v1';
+const hexBytes=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const fmt=n=>n.toLocaleString();
+function stored(key,fallback){
+ try{return JSON.parse(read(key))??fallback}catch{return fallback}
+}
+const accounts=stored(profileKey,{list:[],selected:null});
+let player=accounts.list.find(p=>p.key===accounts.selected);
+let ranking=ranked?stored(cacheKey,null):null;
+let afterPick,refreshId=0,sending=false,posting=null;
+const postedKey=p=>'corgi.stat.'+p.key;
+function selectPlayer(p){
+ commitBest();player=p;
+ accounts.selected=p?.key||'guest';save(profileKey,JSON.stringify(accounts));
+ bestKey=p?'corgi.best.'+p.key:guestKey;
+ savedBest=best=max(0,parseInt(read(bestKey),10)||0);
+ $('best').textContent=best;
+ document.body.classList.toggle('long-score',best>=10000);
+ $('activePlayer').textContent=p?.name||'';
+ $('scores').setAttribute('aria-label','Hall of Legends'+(p?' · Playing as '+p.name:''));
+ $('scores').title=p?'Hall of Legends · '+p.name:'Hall of Legends'
+}
+if(player)selectPlayer(player);
+function panelView(view,title){
+ $('legendTitle').textContent=title;
+ for(const id of ['board','playerForm','shareFallback'])$(id).hidden=view!==id;
+ if(!hall.open)hall.showModal();
+ hall.scrollTop=0;
+ $('closeHall').focus({preventScroll:true})
+}
+function choose(done,play=false){
+ $('join').textContent=play?'Play & rank':'Save player';
+ afterPick=done;
+ $('nameHint').textContent='';
+ $('nickname').value='';
+ $('profiles').replaceChildren();
+ for(const p of accounts.list){
+  const b=document.createElement('button');b.textContent=p.name;b.type='button';
+  b.onclick=()=>picked(p);$('profiles').append(b)
+ }
+ if(!ranked){
+  $('privacy').textContent='This copy saves scores on this device. Play on GitHub Pages to join the worldwide board.';
+  $('join').textContent='Save player'
+ }
+ panelView('playerForm','Who’s running?')
+}
+function picked(p){
+ selectPlayer(p);hall.close();afterPick()
+}
+function askStart(hop=false){
+ if(accounts.selected||invincible||!ranked||new URLSearchParams(location.search).has('review'))start(hop);
+ else choose(()=>start(hop),true)
+}
+$('playerForm').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('nickname').value.normalize('NFKC').trim().replace(/\s+/gu,' ');
+ if(!/^[\p{L}\p{N}][\p{L}\p{N}\p{M} ._-]{0,15}$/u.test(name)){
+  $('nameHint').textContent='Start with a letter or number. Use up to 16 letters, numbers, spaces, dots, underscores or hyphens.';
+  $('nickname').focus();return
+ }
+ let p=accounts.list.find(p=>p.name.toLowerCase()===name.toLowerCase());
+ if(!p){
+  p={name,key:hexBytes(crypto.getRandomValues(new Uint8Array(32)))};
+  accounts.list.push(p)
+ }
+ picked(p)
+};
+$('guest').onclick=()=>picked(null);
+$('closeHall').onclick=()=>hall.close();
+$('switchPlayer').onclick=()=>choose(()=>{
+ if(mode!=='ready'){resetRun();setMode('ready');draw()}
+ showHall()
+});
+$('scores').onclick=$('resultsBoard').onclick=showHall;
+$('refresh').onclick=refreshBoard;
+function localRows(){
+ return accounts.list.flatMap(p=>{
+  const stat=stored(postedKey(p),null);
+  return stat?[{...stat,name:p.name,id:p.key}]:[]
+ }).sort((a,b)=>b.score-a.score||b.wins-a.wins)
+}
+function label(tag,value){
+ const node=document.createElement(tag);node.textContent=value;return node
+}
+function renderBoard(){
+ const rows=ranked?ranking||[]:localRows();
+ const mine=player&&(ranked?player.id:player.key);
+ const pos=rows.findIndex(p=>p.id===mine);
+ $('identity').textContent=player?.name||'Private player';
+ $('myRank').textContent=(pos<0?'':('#'+(pos+1)+' of '+rows.length+' · '))+'Best '+fmt(best);
+ $('switchPlayer').textContent=player?'Switch player':'Pick a name';
+ $('standings').replaceChildren();
+ $('empty').hidden=!!rows.length||ranked&&!ranking;
+ for(let i=0;i<rows.length;i++){
+  const p=rows[i],li=document.createElement('li');
+  if(i===pos)li.className='mine';
+  const who=label('strong',p.name+(i===pos?' · You':''));
+  who.append(label('small',forms[p.level-1]+' · '+fmt(p.wins)+(p.wins===1?' win':' wins')));
+  const points=label('span',fmt(p.score));
+  points.append(label('small',fmt(p.treats)+(p.treats===1?' treat':' treats')));
+  li.append(label('b',i+1),who,points);$('standings').append(li)
+ }
+}
+function showHall(){
+ panelView('board','Hall of Legends');
+ $('refresh').hidden=!ranked;
+ renderBoard();refreshBoard()
+}
+function cacheRows(rows){
+ ranking=rows;save(cacheKey,JSON.stringify(rows));renderBoard();
+ $('boardStatus').textContent='Worldwide · Practice runs excluded'
+}
+async function contact(payload){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),16000);
+ try{
+  const res=await fetch(service,{method:payload?'POST':'GET',signal:controller.signal,credentials:'omit',
+   headers:payload?{'Content-Type':'application/json'}:{},body:payload&&JSON.stringify(payload)});
+  if(!res.ok)throw Object.assign(Error('Score service'),{rejected:res.status===400});
+  return res.json()
+ }finally{clearTimeout(timer)}
+}
+async function refreshBoard(){
+ if(!ranked){$('boardStatus').textContent='On this device · Practice runs excluded';return}
+ const current=++refreshId;
+ $('boardStatus').textContent='Checking scores…';
+ if(pending.length){$('boardStatus').textContent='Syncing scores…';flush();return}
+ try{
+  const data=await contact();
+  if(current===refreshId)cacheRows(data.players)
+ }catch{
+  if(current===refreshId)$('boardStatus').textContent=ranking?'Offline · Last saved rankings':'Scores unavailable. Try again later.'
+ }
+}
+
+// A completed level returns a signed checkpoint. The next request continues
+// from that state. Only the final verified result can update the repository.
+const queueKey='corgi.submissions.v1',pending=stored(queueKey,[]);
+const rememberQueue=()=>save(queueKey,JSON.stringify(pending));
+function finishRanked(won){
+ const r=run,msg=$('postStatus');posting=null;
+ if(r.assisted){msg.textContent='Practice · Unranked';return}
+ if(!player){msg.textContent='Private run · Saved on this device';return}
+ const stat=stored(postedKey(player),{score:0,level:0,wins:0,seq:0});
+ if(!won&&stat.score>=r.score&&stat.level>=r.level){
+  msg.textContent=player.name+' · Best '+fmt(best);return
+ }
+ if(!ranked){
+  if(r.score>stat.score){stat.score=r.score;stat.treats=r.treats}
+  stat.level=max(r.level,stat.level);if(won)stat.wins++;
+  save(postedKey(player),JSON.stringify(stat));msg.textContent=player.name+' · Saved locally';return
+ }
+ const seq=max(Date.now(),stat.seq+1,...pending.map(q=>q.seq+1));
+ const legs=won?r.legs.slice():[...r.legs,r.inputs];
+ posting={version:1,assisted:false,won,reduced,seq,key:player.key,name:player.name,
+  score:r.score,treats:r.treats,level:r.level,course:r.course,legs};
+ pending.push(posting);rememberQueue();msg.textContent='Checking your run…';flush()
+}
+let retrySync;
+async function flush(){
+ if(!ranked||sending||!pending.length)return;
+ sending=true;clearTimeout(retrySync);
+ while(pending.length){
+  const entry=pending[0],{legs,...record}=entry;
+  try{
+   let data;
+   for(let i=0;i<legs.length;i++){
+    data=await contact({...record,inputs:legs[i],previous:data?.previous});
+    if(!!data.previous!==(i<legs.length-1))throw Object.assign(Error('Incomplete run'),{rejected:true})
+   }
+   const rank=data.players.findIndex(p=>p.id===data.id);
+   if(rank<0)throw Error('Missing score');
+   const profile=accounts.list.find(p=>p.key===record.key);
+   if(profile){
+    profile.id=data.id;save(profileKey,JSON.stringify(accounts));
+    save(postedKey(profile),JSON.stringify(data.players[rank]))
+   }
+   refreshId++;cacheRows(data.players);
+   if(posting===entry)$('postStatus').textContent='#'+(rank+1)+' worldwide · '+record.name
+  }catch(error){
+   const note=error.rejected?'Unverified · Local best only':'Score pending · Will retry online';
+   if(posting===entry)$('postStatus').textContent=note;
+   $('boardStatus').textContent=note;
+   if(!error.rejected){retrySync=setTimeout(flush,65000);break}
+  }
+  pending.shift();rememberQueue()
+ }
+ sending=false
+}
+window.addEventListener('online',()=>{if(pending.length)flush();else if(hall.open)refreshBoard()});
+if(ranked&&pending.length)flush();
+$('share').onclick=async()=>{
+ const text='I scored '+fmt(run.score)+' in Corgi Game'+(run.assisted?' (practice)':'')+' and '+
+  (mode==='won'?'finished all 49 stages':'reached '+forms[run.level-1])+'! Can you beat me?';
+ if(navigator.share){
+  try{await navigator.share({title:'Corgi Game',text,url:playURL});return}
+  catch(error){if(error.name==='AbortError')return}
+ }
+ try{
+  await navigator.clipboard.writeText(text+' '+playURL);
+  $('postStatus').textContent='Challenge copied!'
+ }catch{
+  panelView('shareFallback','Share your run');
+  const box=$('shareFallback').querySelector('textarea');box.value=text+' '+playURL;box.select()
+ }
+};
 
 let lastFrame=performance.now(),lag=0;
 const interval=1/120;
@@ -7651,7 +7986,7 @@ function launchPower(){
  const r=run;
  $('scarf').blur();
  if(mode!=='running'||r.story||r.evolving||r.star||r.power||r.charge<100)return;
- wakeAudio();r.power=lifetime;r.charge=0;
+ recordMove(3);wakeAudio();r.power=lifetime;r.charge=0;
  const theme=worlds[r.world].notes[0];
  if(r.level===3){r.height=r.vy=r.duck=0;r.boosted=r.queuedBoost=false;r.land=.115;puff(22)}
  $('message').textContent=acts[r.level]+'!';
@@ -8143,7 +8478,7 @@ function frame(now){
 }
 function action(){
  if(tour)return;
- if(mode==='ready')start(true);
+ if(mode==='ready')askStart(true);
  else if(mode==='paused')resume();
  else if(mode==='running')jump();
  else if((mode==='over'||mode==='won')&&performance.now()-gameOverAt>350)retryLevel()
@@ -8161,7 +8496,7 @@ canvas.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0)return;
  e.preventDefault();action()
 });
-$('start').onclick=()=>start();$('retry').onclick=retryLevel;
+$('start').onclick=()=>askStart();$('retry').onclick=retryLevel;
 function playAgain(){
  if(run.assisted)invincible=false;
  start()
@@ -8171,7 +8506,7 @@ $('pause').onclick=togglePause;$('resume').onclick=resume;
 $('sound').onclick=()=>{toggleSound();$('sound').blur()};
 $('home').onclick=()=>{resetRun();setMode('ready');draw()};
 window.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if($('legends').open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(run.story&&mode==='running'&&e.key==='Enter'&&!(e.target instanceof HTMLButtonElement)){if(!e.repeat)storyAction(run);return}
  if(tour){tourKey(e);return}
  if((e.key==='Enter'||e.code==='Space')&&e.target===$('journey')){
@@ -8190,7 +8525,7 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyF')launchPower();
   if(e.code==='KeyI')toggleTest();
   if(e.key==='Enter'&&!(e.target instanceof HTMLButtonElement)){
-   if(mode==='ready')start();else if(mode==='over'||mode==='won')retryLevel();else if(mode==='paused')resume()
+   if(mode==='ready')askStart();else if(mode==='over'||mode==='won')retryLevel();else if(mode==='paused')resume()
   }
  }
 });

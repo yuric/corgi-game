@@ -1,0 +1,13 @@
+name = "corgi-game-scores"
+main = "index.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[build]
+command = "node sync.mjs"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1493648184"
+simple = { limit = 40, period = 60 }
