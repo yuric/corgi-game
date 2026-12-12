@@ -244,6 +244,17 @@ body.story[data-state=running] #pause,body.story[data-state=running] #sound{opac
 @media(max-aspect-ratio:1/1){#scarf{bottom:max(6vh,env(safe-area-inset-bottom));height:3.1rem;transform:translateX(-50%) scale(.89);top:auto}#scarf .bar{width:6.4rem}#scarf strong{font-size:.68rem}#scarf>svg{display:none}#scarf:hover,#scarf:active{transform:translateX(-50%) scale(.89)}}
 @media(max-width:370px) and (orientation:portrait){#scarf{bottom:calc(max(6vh,env(safe-area-inset-bottom)) + 3.85rem)}}
 
+body.story[data-state=won] #shade{background:none;backdrop-filter:none;align-items:flex-start;pointer-events:none}
+body.story[data-state=won] .card{position:absolute;top:6%;display:flex;align-items:center;justify-content:center;min-width:0;background:#fff8de;border-width:.2rem;border-radius:2rem;box-shadow:0 .24rem #41274c;padding:.7rem 1.55rem;gap:1rem;flex-direction:row}
+body.story[data-state=won] #roundInfo,body.story[data-state=won] #finishStar,body.story[data-state=won] #record{display:none}
+body.story[data-state=won] .card h2{margin:0;font-size:1.37rem}
+body.story[data-state=won] .results{gap:.48rem;line-height:1;margin:0;font-size:1.02rem}
+body.story[data-state=won] .result{gap:.3rem}body.story[data-state=won] .result svg{width:1.35rem;height:1.35rem}
+body.story[data-state=won] .card .group{position:fixed;left:50%;transform:translateX(-50%);bottom:6.4%;pointer-events:auto}
+body.story[data-state=won] #hud{display:none}
+@media(max-height:550px){body.story[data-state=won] .card{top:3.3%;padding:.36rem 1.3rem}body.story[data-state=won] #again{height:3rem}body.story[data-state=won] .card .group{bottom:4%}}
+@media(max-width:520px){body.story[data-state=won] .card{flex-direction:column;gap:.18rem;top:10%}}
+
 </style>
 </head>
 <body data-state="ready">
@@ -355,7 +366,7 @@ body.story[data-state=running] #pause,body.story[data-state=running] #sound{opac
  <div class="card">
   <span id="record" hidden>NEW BEST!</span>
   <svg id="finishStar" class="when-won" aria-hidden="true"><use href="#star"/></svg>
-  <h2 class="when-won">Universe devoured!</h2><h2 class="when-paused">Paused</h2><h2 class="when-over">Run over!</h2>
+  <h2 class="when-won">Good dog!</h2><h2 class="when-paused">Paused</h2><h2 class="when-over">Run over!</h2>
   <div id="roundInfo"></div>
   <p id="tip" class="when-over"></p>
   <div class="results">
@@ -366,7 +377,7 @@ body.story[data-state=running] #pause,body.story[data-state=running] #sound{opac
   <div class="group">
    <button class="control" id="home" aria-label="Back to title" title="Back to title"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 13L12 3Q14 1 16 3L26 13Q28 16 24 16H23V24Q23 26 21 26H17V18H11V26H7Q5 26 5 24V16H4Q0 16 2 13Z"/></svg></button>
    <button class="action when-paused" id="resume"><svg aria-hidden="true"><use href="#play"/></svg><span class="label">RESUME</span></button>
-   <button class="action when-won" id="again"><svg aria-hidden="true"><use href="#play"/></svg><span class="label">PLAY AGAIN</span></button>
+   <button class="action when-won" id="again"><svg aria-hidden="true"><use href="#play"/></svg><span class="label">AGAIN?</span></button>
    <button class="action when-over" id="retry"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 12A11.5 11.5 0 1 1 5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.6"/><path d="M.5 5L.4 15L11.4 14Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></svg><span class="label" id="retryLabel">RETRY</span></button>
   </div>
  </div>
@@ -6542,13 +6553,14 @@ function evolveTick(r,dt){
  if(before>EVOLUTION*.56&&r.evolving<=EVOLUTION*.56)flourish(r.level);
  if(r.evolving===0&&r.finalFeast){
   r.height=r.vy=r.duck=0;r.snacks=[];r.bursts=[];
-  $('runScore').textContent=r.score;gameOverAt=performance.now();
-  setMode('won');$('message').textContent='All seven levels complete! Final score '+r.score
+  hush();beginStory('catch');
+  $('message').textContent='One last jump. Tap or press Space to catch the ball.'
  }
 }
 function retryLevel(){
  const checkpoint=run.checkpoint;
- if(!checkpoint||(checkpoint.level===1&&!checkpoint.world)||mode==='won'){start(false,mode!=='won');return}
+ if(mode==='won'){playAgain();return}
+ if(!checkpoint||(checkpoint.level===1&&!checkpoint.world)){start(false,true);return}
  resetRun();wakeAudio();
  Object.assign(run,checkpoint);run.speed=speedAt(run.time);
  run.assisted=run.assisted||invincible;
@@ -6590,7 +6602,7 @@ function finishGate(x,t,last){
 function evolutionCard(r){
  const f=1-r.evolving/EVOLUTION,last=r.finalFeast;
  const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
- const show=ease(f*7)*ease((1-f)*7);
+ const show=ease(f*7)*(last?1:ease((1-f)*7));
  const formed=f>=.44,lv=last||formed?r.level:r.level-1;
  const mood=levelColors[r.level],s=min(W/815,H/787);
  const t=reduced?0:f*EVOLUTION;
@@ -6651,7 +6663,7 @@ function evolutionCard(r){
  end();c.restore()
 }
 
-const fresh=()=>({charge:0,power:0,combo:0,phrase:-1,lastFood:-4,level:1,assisted:invincible,deaths:0,lastHit:-12,evolving:0,checkpoint:null,snacks:[],finalFeast:false,queuedBoost:false,
+const fresh=()=>({memories:[],charge:0,power:0,combo:0,phrase:-1,lastFood:-4,level:1,assisted:invincible,deaths:0,lastHit:-12,evolving:0,checkpoint:null,snacks:[],finalFeast:false,queuedBoost:false,
  world:0,changed:-10,entryHeight:0,offerAt:1,time:0,distance:0,score:0,treats:0,speed:initialSpeed,height:0,vy:0,
  duck:0,slide:0,dip:0,boosted:false,star:0,nextStar:0,beat:-1,ribbon:[],bursts:[],
  buffered:0,step:0,pace:0,land:0,next:1250,group:0,items:[],puffs:[],sparks:[],oldBest:best});
@@ -6955,11 +6967,16 @@ function drawRun(){
  const r=run,x=playerX;
  if(r.story){storyFrame(r);return}
  background(r);moveHUD(r);
+ remember(r);
  if(r.enc)livingWorld(r);
  if(r.power>0)powerSky(r);
  if(!r.enc||r.world!==3)$('score').style.transform='';
  if(r.evolving>0){
-  evolutionCard(r);return
+  
+ evolutionCard(r);
+  if(r.finalFeast&&r.evolving<.66){
+   c.fillStyle='rgba(10,5,29,'+soft(1-r.evolving/.66)+')';c.fillRect(0,0,W,H)
+  }return
  }
  for(const it of r.items){
   const px=x+it.x-r.distance;
@@ -7412,6 +7429,7 @@ function beginStory(kind){
 }
 function storyAction(r){
  const a=r.story;
+ if(a.kind==='catch'&&a.t>.48){beginStory('leap');note(320,770,.53,0,'sine',.081);return}
  if(a.kind==='throw'){
   r.story=null;document.body.classList.remove('story');
   $('message').textContent='Catch the ball!';portalSound(0)
@@ -7419,14 +7437,132 @@ function storyAction(r){
 }
 function storyTick(r,dt){
  const a=r.story,t=a.t;a.t+=dt;
+ if(a.kind!=='throw'){homeClock(r,a,t);return}
  if(a.kind==='throw'){
   if(t<1.47&&a.t>=1.47)note(370,1174,.42,0,'sine',.108);
   if(t<2.58&&a.t>=2.58)note(790,1420,.22);
   if(a.t>3.54)storyAction(r)
  }
 }
+// Save one tiny, local canvas per visited stage. The tunnel home replays
+// the actual scenery from this run. Stage shortcuts can start with no history.
+function remember(r){
+ if(r.evolving||r.time-r.changed<.57)return;
+ const k=(r.level-1)*7+r.world;
+ if(r.memories[k])return;
+ const image=document.createElement('canvas');image.width=174;image.height=112;
+ const x=canvas.width,y=canvas.height,sw=min(x,y*1.55),sh=sw/1.55;
+ image.getContext('2d').drawImage(canvas,(x-sw)/2,max(0,y*.73-sh),(sw),sh,0,0,174,112);
+ r.memories[k]=image
+}
+function homeClock(r,a,t){
+ if(a.kind==='leap'&&a.t>.74){
+  beginStory('reverse');note(988,1280,.41,0,'sine',.068);return
+ }
+ if(a.kind==='reverse'){
+  const j=floor(a.t/.61);
+  if(j!==a.note){
+   a.note=j;const f=1174.66*2**(-j/4);
+   note(f,f,.58,0,'sine',.103);note(f*1.5,f*1.5,.41,.127,'triangle',.048)
+  }
+  if(a.t>=4.27)beginStory('garden')
+ }
+ if(a.kind==='garden'){
+  if(t<1.18&&a.t>=1.18)note(455,170,.12);
+  if(t<2.26&&a.t>=2.26)[392,493.88,587.33,784,659.26,587.33,784].forEach((f,i)=>note(f,f,.46,i*.173,'triangle',.085));
+  if(a.t>=3.89){
+   $('runScore').textContent=r.score;gameOverAt=performance.now();
+   setMode('won');$('message').textContent='Good dog! All seven levels complete. Score '+r.score+'. Again?'
+  }
+ }
+}
+function gardenReturn(t,hand){
+ const f=soft(t/1.21),x=465-460*f,hop=74*sin(PI*f);
+ oval(x,0,92-28*sin(PI*f),10,'#54755670');
+ at(x,-hop,1.13);c.scale(-1,1);
+ puppy(0,0,1,t*15,hop>6,550*(.5-f),t,t>1.21);end();
+ const drop=unit01((t-1.17)/.8),take=soft((t-2.04)/.34);
+ const bx=mix(x-68-41*drop,hand[0],take);
+ const by=mix(-hop-78+56*drop**2-18*abs(sin(PI*2*drop)),hand[1],take);
+ tennis(bx,by,22,1-drop*3);
+ if(t>2.49){
+  at(-80,-214-21*soft((t-2.49)*1.8),soft((t-2.49)*4)*(1+.066*sin(t*7)));
+  path('M0 27C-75 -14 -21 -48 0 -19C22 -48 73 -14 0 27Z','#ff3659',ink,4);
+  path('M-25 -10Q-24 -22 -15 -20',null,'#fff4da',5);
+  sparkle(39,-30,12,'#ffffb7',ink);sparkle(-42,7,8,'#fff8df',ink);end()
+ }
+}
+function voidScene(a){
+ const t=a.t,take=a.kind==='leap',f=take?unit01(t/.74):0;
+ const fade=take?1:soft(t/.82),k=min(W/900,H/718);
+ c.fillStyle=gradient(0,H,'#08051d','#160e33','#321846');c.fillRect(0,0,W,H);
+ at(W/2,H*.52,k);c.globalAlpha=fade;
+ for(let i=0;i<62;i++){
+  const x=sin(i*7.51)*W/k*.55,y=cos(i*9.13)*H/k*.49;
+  dot(x,y,1.8+sin(i+t*.41),i%2?'#b69ae5':'#ffffffb3')
+ }
+ const x=-218+f*278,y=192-171*sin(f*PI*.76),step=1.49+t*.55;
+ const v=take?510*cos(f*PI*.76):0,bite=soft(f*2);
+ const [mx,my]=feastPoint(7,step,take,v,t,0,bite);
+ const ballX=mix(165,x+mx,soft(f)),ballY=mix(-64+sin(t*1.7)*6,y+my,soft(f));
+ aura(x,y-86,233,'#6a4dae5c');
+ aura(ballX,ballY,135,'#ffcf5957');
+ if(!reduced)for(let i=0;i<9;i++){
+  const angle=TAU*i/9+t*.14;
+  sparkle(ballX+87*cos(angle),ballY+84*sin(angle),5+2*sin(t+i),'#fff4b1')
+ }
+ at(x,y);drawForm(7,0,step,take,v,t,0,0,bite);end();
+ tennis(ballX,ballY,25,t*.36);
+ if(!take&&t>.54){
+  c.globalAlpha=soft((t-.54)*2.4);
+  arcTitle('ONE LAST JUMP',0,-211,43,'#fff2a5');
+  arcTitle('TAP OR PRESS SPACE',0,258,26,'#fff9fd')
+ }
+ end()
+}
+function rushHome(a){
+ const t=a.t,num=min(6,floor(t/.61)),lv=7-num,phase=t/.61-num;
+ const w=worlds[lv-1],s=min(W/900,H/753);
+ c.fillStyle=gradient(0,H,'#1e103f',w.dark,'#341755');c.fillRect(0,0,W,H);
+ at(W*.5,H*.52,s);
+ aura(0,0,508,w.light+'9b');
+ if(!reduced){
+  for(let i=0;i<84;i++){
+   const u=(i*.731+t*.94)%1;
+   at(0,0,1,i*2.4);
+   line(127+u**2*676,0,130+u**2*840,0,i%2?'#ffefd895':'#fff9de4d',2+u*4);
+   end()
+  }
+ }
+ // Seven windows per transformation, one for each world that went by.
+ for(let j=0;j<7;j++){
+  const u=TAU*(j/7-.25)+(reduced?0:-t*.45),v=worlds[j];
+  const image=run.memories[7*(lv-1)+j],r=267+(reduced?0:phase*25);
+  at(r*cos(u),.91*r*sin(u),1+.11*cos(t*4+j));
+  dot(0,0,56,v.dark,'#fff8d6',6);ring(0,0,52,52,v.color,5);
+  if(image){
+   dot(0,0,49,null);c.clip();c.drawImage(image,-83,-53,166,106)
+  }else{
+   magicBone(0,0,j,t,.78)
+  }
+  end()
+ }
+ const zoom=reduced?1:1-.29*(1-sin(PI*phase)),scale=zoom*(lv===1?1.49:lv<4?1.29:1);
+ const step=t*12,bite=.6;
+ at(0,formHeight[lv]*.47*scale,scale);
+ drawForm(lv,lv-1,step,true,0,t,0,0,bite);
+ const [mx,my]=lv===1?[48,-60]:feastPoint(lv,step,true,0,t,0,bite);
+ tennis(mx,my,17,t);end();end()
+}
+function homeFrame(a){
+ if(a.kind==='garden')gardenScene(a.t,true);
+ else if(a.kind==='reverse')rushHome(a);
+ else voidScene(a)
+}
+
 function storyFrame(r){
  const a=r.story;
+ if(a.kind!=='throw'){homeFrame(a);return}
  if(a.kind==='throw'){
   gardenScene(a.t);
   if(a.t<3.12)arcTitle('TAP OR SPACE TO SKIP',W*.5,H*.9,min(25,18/U),'#fffce6')
@@ -7472,7 +7608,8 @@ canvas.addEventListener('pointerdown',e=>{
  e.preventDefault();action()
 });
 $('start').onclick=()=>start();$('retry').onclick=retryLevel;
-$('again').onclick=()=>start();$('invincible').onclick=toggleTest;
+function playAgain(){if(run.assisted){invincible=false;routeHUD()}start()}
+$('again').onclick=playAgain;$('invincible').onclick=toggleTest;
 $('pause').onclick=togglePause;$('resume').onclick=resume;
 $('sound').onclick=()=>{toggleSound();$('sound').blur()};
 $('home').onclick=()=>{resetRun();setMode('ready');draw()};
@@ -7496,7 +7633,7 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyF')launchPower();
   if(e.code==='KeyI')toggleTest();
   if(e.key==='Enter'&&!(e.target instanceof HTMLButtonElement)){
-   if(mode==='ready'||mode==='won')start();else if(mode==='over')retryLevel();else if(mode==='paused')resume()
+   if(mode==='ready')start();else if(mode==='over'||mode==='won')retryLevel();else if(mode==='paused')resume()
   }
  }
 });
