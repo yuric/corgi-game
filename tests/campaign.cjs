@@ -9,6 +9,14 @@ const entry = 'requestAnimationFrame(frame)\n// Self-contained';
 assert.ok(html.includes(entry), 'Expected the game startup call');
 const scenario = `
  sound = false;
+ // A faded score popup must not change the opacity of the next frame.
+ function renderFrame() {
+  draw();
+  const m = c.getTransform();
+  if (c.globalAlpha !== 1 || m.e !== 0 || m.f !== 0 || m.b !== 0 || m.c !== 0 || m.a !== m.d) {
+   throw Error('Drawing state leaked after level '+run.level+', world '+run.world);
+  }
+ }
  window.exercise = function (practice) {
   let state = 101;
   Math.random = () => ((state = (Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
@@ -39,9 +47,9 @@ const scenario = `
     }
    }
    tick(interval);
-   if (i % 36 === 0 || r.time-r.changed < .04) draw();
+   if (i % 36 === 0 || r.time-r.changed < .04) renderFrame();
   }
-  draw();
+  renderFrame();
   const result = {
    mode, frames: [...frames], movesMade, scenes: scenes.size,
    memories: r.memories.filter(Boolean).length, deaths: r.deaths,
@@ -57,7 +65,7 @@ const scenario = `
    if (run.power > 0 && run.charge === 0) acts.add(level);
    for (let i = 0; i < 570; i++) {
     tick(interval);
-    if (i % 21 === 0) draw();
+    if (i % 21 === 0) renderFrame();
    }
    if (run.power || run.deaths) throw Error('Power failed at level '+level);
   }
