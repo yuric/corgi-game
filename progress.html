@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corgi Game · Playable milestones</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff6e1;color:#391f43;font:16px/1.5 ui-rounded,"Trebuchet MS",sans-serif}main{max-width:1260px;margin:auto;padding:4vh 4vw 6vh}
+header,nav,footer,aside{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{border-bottom:2px solid;padding-bottom:16px;margin-bottom:32px}
+header strong{font-size:1.33em;letter-spacing:-.055em}header strong:before{content:'✦';background:#ffcd46;border:2px solid;border-radius:50%;padding:3px 8px;margin-right:10px}a{color:inherit;font-weight:800;text-underline-offset:4px}header a{font-size:14px}
+h1{font-size:clamp(36px,5vw,69px);line-height:1;margin:8px 0 28px;letter-spacing:-.065em}small,b{font-size:12px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+section{display:grid;grid-template-columns:minmax(248px,29%) 1fr;gap:30px}article{min-width:0}button,.cta,select{font:inherit;font-weight:800;border:2px solid;color:inherit;background:#fffdfa;border-radius:18px;padding:11px 15px;cursor:pointer}
+button{display:flex;text-align:left;align-items:center;margin-bottom:9px;width:100%;gap:13px}button[aria-pressed=true],.cta{background:#ffcd46;box-shadow:0 4px #391f43;transform:translateY(-3px)}button:disabled{opacity:.58;cursor:default}button span{font-size:12px;letter-spacing:1px}button i{margin-left:auto;font-style:normal}button:hover:enabled,.cta:hover{background:#ffdda0}
+iframe{display:block;width:100%;aspect-ratio:16/10;border:3px solid;border-radius:24px;box-shadow:0 6px #391f43;background:#98dbea}
+h2{font-size:1.65rem;line-height:1.1;letter-spacing:-.04em;margin:24px 0 8px}p{max-width:65ch;margin:8px 0 18px}aside{justify-content:flex-start}.cta{text-decoration:none}footer{border-top:2px solid;margin-top:38px;padding-top:18px;font-size:14px}
+[hidden]{display:none} @media(max-width:800px){section{display:flex;flex-direction:column;gap:8px}section>div{display:flex;overflow:auto;padding:6px 3px;gap:10px}button{width:auto;white-space:nowrap}iframe{aspect-ratio:1.28}header{margin-bottom:20px}main{padding-top:20px}}
+</style>
+<main>
+<header><strong>Corgi Game</strong><nav><a href="https://github.com/yuric/corgi-game/blob/main/PRD.md">Read the PRD</a><a href="https://github.com/yuric/corgi-game">GitHub ↗</a></nav></header>
+<small id="count"></small><h1>One throw. Seven evolutions.</h1>
+<section><div id="steps"></div><article>
+<iframe allow="autoplay" allowfullscreen title="Interactive game preview"></iframe>
+<h2></h2><p></p><aside><select aria-label="Choose a scene"></select><a class="cta" target="_blank">Open game ↗</a><a id="first" href="https://github.com/yuric/corgi-game/blob/f0729a3cfde716cb2359195b2bb91aed6add5e0c/index.html" target="_blank">Original source</a></aside>
+</article></section>
+<footer><span>Click inside the game for keyboard controls. Space jumps, ↓ ducks and P pauses.</span><a href="index.html">Play the campaign →</a></footer>
+</main>
+<script>
+const done=0;
+const worlds=['Candy Forest','Underworld','Heaven','Galaxy','Bubble Reef','Linkin Park','Arizona'];
+const forms=['Rainbow Rush','Thunder Pack','Earthbreaker','Primal Roar','Dragon Ascension','Gravity Feast','Big Bang'];
+const steps=[
+ ['First commit','Where it started','The original game has 49 stages and 147 encounters. Explore the characters in the current build, or open the preserved first commit.','cast'],
+ ['The throw','Into the candy forest','Press Play to watch the throw. A tap or Space skips the scene. Look for the ball just ahead of each world change.',''],
+ ['Living worlds','Watch the track come alive','Start a shielded run in any world. Watch the scenery change as the third obstacle approaches. Try a jump, double jump and slide.','world',worlds],
+ ['Scarf powers','Play the soundtrack','Press F or tap the full scarf meter. Each form has its own power. Turn on sound and string together clean moves to build the music.','power',forms],
+ ['Homecoming','The last jump','Spoiler ahead. Watch the universe disappear. When the ball returns, jump to catch it and follow the scarf all the way home.','home'],
+ ['Release','The full game','Play from the backyard to the edge of the universe. The release passed all 147 encounters in automated play. Use Explore for a shielded practice run.','']
+];
+const $=s=>document.querySelector(s);
+$('#count').textContent=done===5?'All six milestones complete':'Milestone '+(done+1)+' of 6  ·  In development';
+function show(i){
+ const [name,title,copy,link,list]=steps[i];
+ document.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+ $('h2').textContent=title;$('p').textContent=copy;$('#first').hidden=!!i;
+ const sel=$('select');sel.hidden=!list;sel.replaceChildren(...(list||[]).map((o,n)=>new Option(o,n)));
+ function play(){
+ const hash=link&&(done>0)?'#'+link+(list?'-'+sel.value:''):'';
+ const url='index.html?review='+i+'-'+sel.value+hash;
+ $('.cta').href=url;$('iframe').src=url
+ }
+ sel.onchange=play;play()
+}
+steps.forEach(([name],i)=>{const el=document.createElement('button');el.innerHTML='<span>0'+i+'</span>'+name+'<i>'+(i<=done?'✓':'○')+'</i>';el.disabled=i>done;el.onclick=()=>show(i);$('#steps').appendChild(el)});
+show(done)
+</script></html>
